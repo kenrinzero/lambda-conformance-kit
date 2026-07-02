@@ -1,0 +1,2 @@
+;; Beta redex reducing to identity
+(\x. x) (\y. y)

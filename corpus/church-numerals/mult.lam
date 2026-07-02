@@ -1,0 +1,2 @@
+;; Church multiplication
+(\m. \n. \f. \x. m (n f) x)

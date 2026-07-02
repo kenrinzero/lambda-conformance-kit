@@ -1,0 +1,2 @@
+;; Church numeral subtraction
+(\m. \n. n (\n. \f. \x. n (\g. \h. h (g f)) (\u. x) (\u. u)) m)

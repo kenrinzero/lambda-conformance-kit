@@ -1,0 +1,2 @@
+;; Church one = succ zero
+(\n. \f. \x. f (n f x)) (\f. \x. x)

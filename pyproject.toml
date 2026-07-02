@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lambda-conformance-kit"
+version = "0.1.0"
+description = "A language-agnostic conformance corpus and reducer gate for the untyped lambda calculus."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = [
+    "canonical",
+    "reducers",
+    "reducers.applicative_order",
+    "reducers.cbpv",
+    "reducers.debruijn_machine",
+    "reducers.explicit_substitution",
+    "reducers.go_normal_order",
+    "reducers.interaction_nets",
+    "reducers.js_normal_order",
+    "reducers.krivine",
+    "reducers.normal_order",
+    "reducers.secd",
+    "reducers.ski",
+    "tools",
+]
+
+[tool.setuptools.package-data]
+"reducers.js_normal_order" = ["reduce.js"]
+"reducers.go_normal_order" = ["reduce.go", "go.mod"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

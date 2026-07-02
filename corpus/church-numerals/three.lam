@@ -1,0 +1,2 @@
+;; Church three = succ two
+(\n. \f. \x. f (n f x)) ((\n. \f. \x. f (n f x)) ((\n. \f. \x. f (n f x)) (\f. \x. x)))

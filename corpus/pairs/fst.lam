@@ -1,0 +1,2 @@
+;; First projection
+(\p. p (\x. \y. x))

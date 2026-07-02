@@ -1,0 +1,2 @@
+;; Alpha variant of K
+(\b. \a. b)

@@ -1,0 +1,2 @@
+;; Church boolean not
+(\p. p (\x. \y. y) (\x. \y. x))

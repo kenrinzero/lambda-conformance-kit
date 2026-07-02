@@ -1,0 +1,2 @@
+;; I derived from S and K
+(\s. \k. s k k) (\x. \y. \z. x z (y z)) (\x. \y. x)

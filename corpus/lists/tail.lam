@@ -1,0 +1,2 @@
+;; Tail of a Church-encoded list (returns nil for nil)
+(\l. l (\h. \t. t) (\c. \n. n))

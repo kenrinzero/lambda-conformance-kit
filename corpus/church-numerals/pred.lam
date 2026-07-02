@@ -1,0 +1,2 @@
+;; Church numeral predecessor (Kleene)
+(\n. \f. \x. n (\g. \h. h (g f)) (\u. x) (\u. u))

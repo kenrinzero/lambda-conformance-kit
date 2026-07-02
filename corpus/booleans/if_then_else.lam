@@ -1,0 +1,2 @@
+;; Church if-then-else
+(\p. \a. \b. p a b)

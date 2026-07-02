@@ -1,0 +1,2 @@
+;; Swap pair components
+(\p. \f. p (\x. \y. f y x))

@@ -1,0 +1,2 @@
+;; Alpha variant of identity
+(\y. y)

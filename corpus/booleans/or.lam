@@ -1,0 +1,2 @@
+;; Church boolean or
+(\p. \q. p p q)

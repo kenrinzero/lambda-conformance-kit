@@ -1,0 +1,2 @@
+;; Church true
+(\x. \y. x)

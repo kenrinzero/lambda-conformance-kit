@@ -1,0 +1,2 @@
+;; Map over a Church-encoded list
+(\f. \l. l (\h. \t. \c. \n. c (f h) (t c n)) (\c. \n. n))

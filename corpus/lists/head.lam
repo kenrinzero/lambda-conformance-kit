@@ -1,0 +1,2 @@
+;; Head of a Church-encoded list (returns identity for nil)
+(\l. l (\h. \t. h) (\x. x))

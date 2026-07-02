@@ -1,0 +1,2 @@
+;; Church successor
+(\n. \f. \x. f (n f x))

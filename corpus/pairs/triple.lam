@@ -1,0 +1,2 @@
+;; Church 3-tuple constructor
+(\x. \y. \z. \f. f x y z)

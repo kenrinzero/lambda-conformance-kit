@@ -1,0 +1,2 @@
+;; Church exponentiation
+(\m. \n. n m)

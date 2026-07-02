@@ -1,0 +1,2 @@
+;; Beta redex reducing to identity via K
+(\x. \y. x) (\z. z) (\w. w)

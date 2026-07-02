@@ -1,0 +1,2 @@
+;; Church zero
+(\f. \x. x)

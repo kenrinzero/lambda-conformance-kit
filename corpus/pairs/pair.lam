@@ -1,0 +1,2 @@
+;; Church pair constructor
+(\x. \y. \f. f x y)

@@ -1,0 +1,2 @@
+;; Church numeral zero test
+(\n. n (\x. \x. \y. y) (\x. \y. x))

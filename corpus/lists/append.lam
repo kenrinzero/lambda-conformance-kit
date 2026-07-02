@@ -1,0 +1,2 @@
+;; Append two Church-encoded lists
+(\xs. \ys. xs (\h. \t. \c. \n. c h (t c n)) ys)

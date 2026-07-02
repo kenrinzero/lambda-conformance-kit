@@ -1,0 +1,2 @@
+;; Second projection
+(\p. p (\x. \y. y))

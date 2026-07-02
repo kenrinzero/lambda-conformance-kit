@@ -1,0 +1,2 @@
+;; Fold over a Church-encoded list
+(\f. \z. \l. l f z)
