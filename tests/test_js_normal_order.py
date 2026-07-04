@@ -1,6 +1,9 @@
 """Regression tests for the JavaScript normal-order reducer."""
 from __future__ import annotations
 
+import pytest
+
+import reducers.js_normal_order as js_wrapper
 from canonical.debruijn import to_debruijn_str
 from reducers.applicative_order.reduce import normalize as ao_normalize
 from reducers.debruijn_machine.reduce import normalize as db_normalize
@@ -32,3 +35,15 @@ def test_js_substitution_alpha_converts_capture_sensitive_term() -> None:
     assert js_normalize(term, StepBound(max_steps=1000)) == next(
         iter(expected.values())
     )
+
+
+def test_js_missing_node_reports_clear_runtime_error(monkeypatch) -> None:
+    def missing_node(*args, **kwargs):
+        raise FileNotFoundError("node")
+
+    monkeypatch.setattr(js_wrapper.subprocess, "run", missing_node)
+
+    with pytest.raises(
+        RuntimeError, match=r"Node\.js executable \('node'\) not found"
+    ):
+        js_normalize(parse(r"\x. x"), StepBound(max_steps=100))

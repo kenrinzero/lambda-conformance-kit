@@ -25,6 +25,7 @@ def test_stress_tools_support_direct_help_invocation() -> None:
             text=True,
             capture_output=True,
             check=False,
+            timeout=10,
         )
         assert result.returncode == 0, result.stderr
 
@@ -96,4 +97,3 @@ def test_wrapped_normal_form_generator_produces_valid_terms(tmp_path: Path) -> N
         assert "wrapped-normal-form" in source
         term = parse(source)
         assert len(free_vars(term)) == 0
-

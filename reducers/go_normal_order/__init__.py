@@ -10,6 +10,7 @@ uses the result as-is rather than passing it through to_debruijn_str().
 """
 from __future__ import annotations
 
+import atexit
 import subprocess
 import tempfile
 from pathlib import Path
@@ -21,14 +22,29 @@ from tools.terms import Term
 _PKG_DIR = Path(__file__).parent
 _SOURCE = _PKG_DIR / "reduce.go"
 _BINARY: Path | None = None
+_BUILD_DIR: tempfile.TemporaryDirectory[str] | None = None
+
+
+def _cleanup_build_dir() -> None:
+    """Remove the cached Go reducer build directory, if one exists."""
+    global _BINARY, _BUILD_DIR
+    if _BUILD_DIR is not None:
+        _BUILD_DIR.cleanup()
+    _BINARY = None
+    _BUILD_DIR = None
+
+
+atexit.register(_cleanup_build_dir)
 
 
 def _ensure_binary() -> Path:
     """Build the Go reducer once per process and cache the binary path."""
-    global _BINARY
+    global _BINARY, _BUILD_DIR
     if _BINARY is not None and _BINARY.exists():
         return _BINARY
-    tmp = Path(tempfile.mkdtemp(prefix="lck-go-"))
+    _cleanup_build_dir()
+    build_dir = tempfile.TemporaryDirectory(prefix="lck-go-")
+    tmp = Path(build_dir.name)
     binary = tmp / "reduce"
     try:
         result = subprocess.run(
@@ -39,14 +55,17 @@ def _ensure_binary() -> Path:
             timeout=60,
         )
     except FileNotFoundError as exc:
+        build_dir.cleanup()
         raise RuntimeError(
             "Go toolchain ('go') not found on PATH; install Go to run the "
             "go_normal_order reducer"
         ) from exc
     if result.returncode != 0:
+        build_dir.cleanup()
         raise RuntimeError(
             f"go build failed for go_normal_order reducer: {result.stderr.strip()}"
         )
+    _BUILD_DIR = build_dir
     _BINARY = binary
     return binary
 

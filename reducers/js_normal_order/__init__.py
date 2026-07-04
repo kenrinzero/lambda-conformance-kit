@@ -24,13 +24,19 @@ def normalize(term: Term, bound: StepBound) -> str:
     it through to_debruijn_str().
     """
     source = pretty(term)
-    result = subprocess.run(
-        ["node", str(_REDUCER_JS), str(bound.max_steps)],
-        input=source,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
+    try:
+        result = subprocess.run(
+            ["node", str(_REDUCER_JS), str(bound.max_steps)],
+            input=source,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except FileNotFoundError as exc:
+        raise RuntimeError(
+            "Node.js executable ('node') not found on PATH; install Node.js "
+            "to run the js_normal_order reducer"
+        ) from exc
     if result.returncode == 1:
         raise RuntimeError(f"JS reducer parse error: {result.stderr.strip()}")
     if result.returncode == 2:
